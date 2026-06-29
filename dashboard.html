@@ -58,11 +58,56 @@
                 </table>
             </div>
         </div>
-    </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-        crossorigin="anonymous"></script>
+        <div class="row mt-5">
+            <div class="col-12 col-md-10 offset-md-1 col-lg-8 offset-lg-2">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-dark text-white">
+                        <h5 class="card-title mb-0">Evolución de Peso</h5>
+                    </div>
+                    <div class="card-body">
+                        <div style="position: relative; height:40vh; width:100%">
+                            <canvas id="graficoPeso"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // 1. Seleccionamos el elemento canvas por su ID
+        const ctx = document.getElementById('graficoPeso').getContext('2d');
+
+        // 2. Inicializamos el gráfico
+        const graficoPeso = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Día 1', 'Día 2', 'Día 3', 'Día 4', 'Día 5'],
+                datasets: [{
+                    label: 'Peso del usuario (kg)',
+                    data: [78.5, 78.0, 77.8, 77.2, 76.9],
+                    backgroundColor: 'rgba(220, 220, 220, 1.0)',
+                    borderColor: 'rgba(0,0,0,1)',
+                    borderWidth: 2,
+                    tension: 0.3,
+                    fill: false
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        suggestedMin: 70,
+                        suggestedMax: 85
+                    }
+                }
+            }
+        });
+    </script>
 </body>
 
 </html>
